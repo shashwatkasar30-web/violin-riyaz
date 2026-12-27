@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+/*
+ * Colour theory: violet carries the page (ink, rail, selected states). Gold sits near its complement,
+ * so it marks progress and the current place and stands out hardest against violet. Deep rose, the
+ * warm neighbour of violet, is the single action colour. Neutrals are ivory tinted toward violet.
+ * Intonation feedback stays outside the brand trio: in tune = green, sharp = red-orange, flat = blue.
+ */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-rail: var(--rail);
+  --color-rail-ink: var(--rail-ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-gold: var(--gold);
+  --color-violet: var(--violet);
+  --color-good: var(--good);
+  --color-sharp: var(--sharp);
+  --color-flat: var(--flat);
+  --font-display: 'Eczar', serif;
+  --font-sans: 'Mukta', sans-serif;
+}
+
+:root {
+  --paper: oklch(0.962 0.016 310);
+  --card: oklch(0.99 0.008 90);
+  --sunk: oklch(0.925 0.032 305);
+  --ink: oklch(0.25 0.09 300);
+  --soft: oklch(0.46 0.07 300);
+  --line: oklch(0.85 0.045 305);
+  --rail: oklch(0.31 0.13 299);
+  --rail-ink: oklch(0.95 0.025 90);
+  --accent: oklch(0.5 0.19 358);
+  --accent-ink: oklch(0.98 0.012 90);
+  --gold: oklch(0.78 0.145 85);
+  --violet: oklch(0.47 0.17 298);
+  --good: oklch(0.52 0.13 150);
+  --sharp: oklch(0.55 0.19 35);
+  --flat: oklch(0.5 0.14 245);
+  color-scheme: light;
+}
+:root[data-theme='studio'] {
+  --paper: oklch(0.19 0.055 298);
+  --card: oklch(0.235 0.065 299);
+  --sunk: oklch(0.155 0.05 297);
+  --ink: oklch(0.94 0.025 90);
+  --soft: oklch(0.78 0.05 305);
+  --line: oklch(0.38 0.08 300);
+  --rail: oklch(0.135 0.05 297);
+  --accent: oklch(0.72 0.15 358);
+  --accent-ink: oklch(0.17 0.05 340);
+  --gold: oklch(0.82 0.14 87);
+  --violet: oklch(0.76 0.12 300);
+  --good: oklch(0.77 0.15 152);
+  --sharp: oklch(0.72 0.17 40);
+  --flat: oklch(0.74 0.12 240);
+  color-scheme: dark;
+}
+
+html, body { background: var(--paper); color: var(--ink); }
+body { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.2; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md border border-line bg-card font-semibold cursor-pointer transition-[transform,background-color,border-color] duration-150 hover:border-violet active:translate-y-px disabled:opacity-45 disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-accent text-accent-ink border-transparent hover:border-transparent hover:brightness-110; }
+  .btn-on { @apply bg-violet text-card border-transparent; }
+  .panel { @apply bg-card border border-line rounded-lg p-5; }
+  .field { @apply min-h-11 rounded-md border border-line bg-card px-3; }
+  .tag { @apply inline-block rounded-sm bg-sunk px-2 py-0.5 text-sm text-soft; }
+}
+
+/* Sheet music always sits on cream paper with black ink: easiest to read from a music stand. */
+.sheet { background: oklch(0.98 0.016 90); color: oklch(0.18 0.03 300); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
+.sheet svg { max-width: 100%; color: inherit; }
+.sheet .abcjs-annotation { font-family: var(--font-sans); font-size: 12px; fill: oklch(0.46 0.16 298); }
+.sheet .n-good, .sheet .n-good * { fill: oklch(0.5 0.14 148); }
+.sheet .n-sharp, .sheet .n-sharp * { fill: oklch(0.55 0.2 32); }
+.sheet .n-flat, .sheet .n-flat * { fill: oklch(0.48 0.17 255); }
+.sheet .n-miss, .sheet .n-miss * { fill: oklch(0.7 0.02 80); }
+.sheet .n-now, .sheet .n-now * { fill: oklch(0.55 0.2 35); }
+
+.komal { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.tivra { position: relative; }
+.tivra::before { content: ''; position: absolute; left: 50%; top: -0.15em; width: 2px; height: 0.42em; background: currentColor; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

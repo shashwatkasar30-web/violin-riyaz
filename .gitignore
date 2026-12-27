@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-pages
+# Scanned book pages: copyrighted, never publish
+public/tantu
+*.pdf
+.env
+.env.*
+.claude
+*.tsbuildinfo
